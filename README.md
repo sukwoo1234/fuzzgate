@@ -2,6 +2,14 @@
 
 > "퍼징으로 찾았다"에서 끝내지 않고, **재현·검증·리포트까지 연결하는 자동화**를 목표로 하는 버그바운티용 퍼징 플랫폼.
 
+## Project and maintainer
+
+FuzzGate is a Rust CLI project for testing AI model file loaders through format-aware input mutation, loader harnesses, repeated crash triage, and reporting workflows. Its primary maintainer is [Shin Suk-Woo (`sukwoo1234`)](https://github.com/sukwoo1234), who initiated the project and leads its architecture and implementation.
+
+- **Active development:** The [`docs/specs-readme` branch](https://github.com/sukwoo1234/fuzzgate/tree/docs/specs-readme) contains field-based corpus mutators for ONNX, GGUF, safetensors, and TFLite, plus repeated-execution and stack-comparison code. See the [development source](https://github.com/sukwoo1234/fuzzgate/tree/docs/specs-readme/src) and [recent maintenance history](https://github.com/sukwoo1234/fuzzgate/commits/docs/specs-readme). The implementation status section below documents the scope of each branch.
+- **Upstream contribution:** The maintainer reported and analyzed a LiteRT model-loading crash, then authored the fix and regression test in [google-ai-edge/LiteRT#11297](https://github.com/google-ai-edge/LiteRT/pull/11297), merged on November 24, 2026. The [original report](https://github.com/google-ai-edge/LiteRT/issues/11291) and merged PR document the reproduction, root cause, and patch.
+- **Research:** First-author poster at CISC-S’26, “AI 모델 공급망 보안을 위한 Format-Aware Fuzzing 기반 검증 아키텍처 FuzzGate” (P1-088, paper 221). [Conference program](https://kiisc.or.kr/bbs/downloadBoardImage?uploadedFileId=14823) · [Project portfolio](https://balsam-handsaw-01b.notion.site/3d376f9245f9818fb56de5d51cfc1c28).
+
 ## 구현 상태 (2026-10-19)
 
 아래 구현 상태는 이 문서가 포함된 공개 개발 브랜치 커밋을 기준으로 한다. 2026-09-27 실행
@@ -341,3 +349,7 @@ LATEST=$(ls -dt data/runs/run-* | head -n 1)
 cat "$LATEST/status.json"
 ls -la "$LATEST/logs"
 ```
+
+## License
+
+Original FuzzGate code and documentation are available under the [MIT License](LICENSE). Third-party code and files with their own license notices, including vendored dependencies, retain their respective licenses and copyright notices.
